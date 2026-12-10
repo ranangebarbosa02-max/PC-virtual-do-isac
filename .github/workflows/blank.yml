@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>ISAC PC CLOUD</title> <style> *{box-sizing:border-box} body{  margin:0;  font-family:Arial;  background:linear-gradient(135deg,#07152d,#124b83);  color:white;  height:100vh;  overflow:hidden; } .desktop{padding:20px;height:calc(100vh - 45px)} .icon{  width:85px;  text-align:center;  padding:12px;  cursor:pointer;  display:inline-block;  margin:8px;  border-radius:10px; } .icon:hover{background:#ffffff30} .icon span{font-size:35px} .window{  display:none;  position:absolute;  top:10%;  left:5%;  width:90%;  height:75%;  background:#111827;  border:1px solid #3988d8;  border-radius:12px;  overflow:hidden; } .bar{  background:#164d80;  padding:14px;  display:flex;  justify-content:space-between; } .content{padding:15px;height:calc(100% - 48px)} iframe{width:100%;height:100%;border:0} input{  width:80%;  padding:12px;  border-radius:8px;  border:0; } button{  padding:12px;  border:0;  border-radius:8px;  cursor:pointer;  background:#1685e5;  color:white; } .taskbar{  position:absolute;  bottom:0;  height:45px;  width:100%;  background:#07111f;  display:flex;  align-items:center;  justify-content:space-between;  padding:10px; } </style> </head> <body>
+<div class="desktop">
+<h2>🖥️ ISAC PC CLOUD</h2>
+<p>AMD Radeon RX 5050 | PC Virtual</p>
+<div class="icon" onclick="abrir('google')">
+<span>🌐</span><br>Google
+</div>
+<div class="icon" onclick="abrir('youtube')">
+<span>▶️</span><br>YouTube
+</div>
+<div class="icon" onclick="abrir('navegador')">
+<span>🌍</span><br>Navegador
+</div>
+<div class="icon" onclick="abrir('calculadora')">
+<span>🧮</span><br>Calculadora
+</div>
+<div class="icon" onclick="abrir('arquivos')">
+<span>📁</span><br>Arquivos
+</div>
+<div class="icon" onclick="abrir('config')">
+<span>⚙️</span><br>Configurações
+</div>
+</div>
+<div class="window" id="janela">
+<div class="bar">
+<b id="titulo">Aplicativo</b>
+<button onclick="fechar()">✖</button>
+</div>
+<div class="content" id="conteudo"></div>
+</div>
+<div class="taskbar"> <b>🪟 ISAC PC</b> <span id="hora"></span> </div>
+<script> function abrir(app){  let janela=document.getElementById("janela");  let conteudo=document.getElementById("conteudo");  let titulo=document.getElementById("titulo");   janela.style.display="block";   if(app==="google"){  titulo.innerText="Google";  conteudo.innerHTML='<iframe src="https://www.google.com/webhp?igu=1"></iframe>';  }   if(app==="youtube"){  titulo.innerText="YouTube";  conteudo.innerHTML='<iframe src="https://www.youtube.com"></iframe>';  }   if(app==="navegador"){  titulo.innerText="Navegador";  conteudo.innerHTML=`  <h3>Navegador ISAC</h3>  <input id="site" placeholder="Digite um endereço ou pesquisa">  <button onclick="pesquisar()">Pesquisar</button>  <div id="resultado"></div>`;  }   if(app==="calculadora"){  titulo.innerText="Calculadora";  conteudo.innerHTML=`  <h2>Calculadora</h2>  <input id="numero" placeholder="Ex: 10+10">  <button onclick="calcular()">=</button>  <h2 id="resultado"></h2>`;  }   if(app==="arquivos"){  titulo.innerText="Arquivos";  conteudo.innerHTML="<h2>📁 Explorador de arquivos</h2><p>O armazenamento real depende do navegador.</p>";  }   if(app==="config"){  titulo.innerText="Configurações";  conteudo.innerHTML=`  <h2>Configurações do PC</h2>  <p>Sistema: ISAC PC CLOUD</p>  <p>Placa de vídeo: AMD Radeon RX 5050 (identificação visual)</p>  <p>Modo: PC Virtual</p>  <p>Versão: 1.0</p>`;  } }  function pesquisar(){  let site=document.getElementById("site").value;  if(site){  window.open("https://www.google.com/search?q="+encodeURIComponent(site),"_blank");  } }  function calcular(){  try{  let valor=document.getElementById("numero").value;  if(!/^[0-9+\-*/().\s]+$/.test(valor))throw Error();  document.getElementById("resultado").innerText=eval(valor);  }catch(e){  document.getElementById("resultado").innerText="Expressão inválida";  } }  function fechar(){  document.getElementById("janela").style.display="none"; }  function atualizarHora(){  document.getElementById("hora").innerText=new Date().toLocaleTimeString(); } setInterval(atualizarHora,1000); atualizarHora(); </script>
+</body> </html>
